@@ -1,0 +1,45 @@
+{
+  "name": "iconkit-cli",
+  "version": "0.1.0",
+  "description": "Zero-AI, agent-friendly CLI for generating Android Adaptive Icons, iOS AppIcons, and Desktop/Web icons (IconKitchen for the CLI).",
+  "type": "module",
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "bin": {
+    "iconkit": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "assets",
+    "README.md",
+    "AGENTS.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "prepare": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "pretest": "npm run build",
+    "test": "vitest run",
+    "prepublishOnly": "npm run typecheck && npm test"
+  },
+  "dependencies": {
+    "@iconify-json/lucide": "^1.2",
+    "@iconify-json/material-symbols": "^1.2",
+    "@iconify-json/twemoji": "^1.2",
+    "@resvg/resvg-js": "^2.6",
+    "commander": "^15",
+    "sharp": "^0.35"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "esbuild": "^0.25",
+    "typescript": "^5.9",
+    "vitest": "^3.2"
+  },
+  "license": "MIT"
+}
