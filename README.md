@@ -1,5 +1,7 @@
 # iconkit-cli
 
+[![CI](https://github.com/run-spot/iconkit-cli/actions/workflows/ci.yml/badge.svg)](https://github.com/run-spot/iconkit-cli/actions/workflows/ci.yml)
+
 Zero-AI, agent-friendly CLI for generating Android Adaptive Icons, iOS AppIcons, and Desktop/Web icons ("IconKitchen for the CLI").
 
 ## Why
