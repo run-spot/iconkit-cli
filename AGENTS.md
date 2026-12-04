@@ -44,5 +44,5 @@ Guidelines for coding agents working in `iconkit-cli`.
 - `src/platforms/android.ts` — Android adaptive icon XMLs and `mdpi`–`xxxhdpi` layers/legacy PNGs.
 - `src/platforms/ios.ts` — iOS `AppIcon.appiconset` (modern single-size 1024px and `--ios-all-sizes` 18-entry matrix).
 - `src/platforms/web.ts` — Web (`favicon.ico`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`) and desktop (`desktop/icon.png`) writers.
-- `src/preview.ts` — `1184×364` four-tile contact-sheet preview renderer.
+- `src/preview.ts` — `1184×364` four-tile contact-sheet preview renderer (`preview.png`).
 - `src/generate.ts` — Top-level orchestration, source resolution, deterministic manifest assembly.
