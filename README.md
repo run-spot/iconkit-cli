@@ -1,8 +1,49 @@
+<div align="center">
+
 # iconkit-cli
 
+**Production-ready Android, iOS, desktop, and web app icons from one terminal command — offline, deterministic, and built for agents.**
+
 [![CI](https://github.com/run-spot/iconkit-cli/actions/workflows/ci.yml/badge.svg)](https://github.com/run-spot/iconkit-cli/actions/workflows/ci.yml)
+[![Node](https://img.shields.io/badge/node-20%2B-339933?logo=nodedotjs&logoColor=white)](https://nodejs.org)
+[![Zero AI](https://img.shields.io/badge/AI-zero--AI-8B5CF6)](#why)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
+
+<img src="docs/assets/preview-symbol.png" alt="iconkit preview sheet: a Lucide car symbol rendered as Android Circle, Android Squircle, Android Monochrome, and iOS AppIcon tiles" width="100%">
+
+<sub>One command, one contact sheet: Android circle, Android squircle, Android 13+ monochrome, and iOS AppIcon.</sub>
+
+</div>
 
 Zero-AI, agent-friendly CLI for generating Android Adaptive Icons, iOS AppIcons, and Desktop/Web icons ("IconKitchen for the CLI").
+
+## Showcase
+
+Every preview sheet below is the `--preview` contact sheet (`preview.png`, 1184×364) produced by the one-line command underneath it: Android Circle, Android Squircle, Android Monochrome, and iOS AppIcon, side by side.
+
+### Symbol
+
+<img src="docs/assets/preview-symbol.png" alt="Lucide car symbol on a blue background, shown as Android circle, squircle, monochrome, and iOS AppIcon tiles" width="100%">
+
+```bash
+npx iconkit-cli generate --symbol car --set lucide --bg "#1E88E5" --monochrome --preview --out icons
+```
+
+### Gradient Monogram
+
+<img src="docs/assets/preview-gradient.png" alt="IK monogram in Poppins Bold on a blue-to-indigo linear gradient, shown as Android circle, squircle, monochrome, and iOS AppIcon tiles" width="100%">
+
+```bash
+npx iconkit-cli generate --text IK --gradient "#0EA5E9,#6366F1,120" --preview --out icons
+```
+
+### Emoji
+
+<img src="docs/assets/preview-emoji.png" alt="Twemoji car emoji on a cream background, shown as Android circle, squircle, monochrome, and iOS AppIcon tiles" width="100%">
+
+```bash
+npx iconkit-cli generate --emoji "🚗" --bg "#FEF3C7" --preview --out icons
+```
 
 ## Why
 
