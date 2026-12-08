@@ -5,7 +5,7 @@
 **Production-ready Android, iOS, desktop, and web app icons from one terminal command — offline, deterministic, and built for agents.**
 
 [![CI](https://github.com/run-spot/iconkit-cli/actions/workflows/ci.yml/badge.svg)](https://github.com/run-spot/iconkit-cli/actions/workflows/ci.yml)
-[![Node](https://img.shields.io/badge/node-20%2B-339933?logo=nodedotjs&logoColor=white)](https://nodejs.org)
+[![Node](https://img.shields.io/badge/node-22%2B-339933?logo=nodedotjs&logoColor=white)](https://nodejs.org)
 [![Zero AI](https://img.shields.io/badge/AI-zero--AI-8B5CF6)](#why)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 
