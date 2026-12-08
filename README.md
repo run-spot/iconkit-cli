@@ -26,7 +26,7 @@ Every preview sheet below is the `--preview` contact sheet (`preview.png`, 1184�
 <img src="docs/assets/preview-symbol.png" alt="Lucide car symbol on a blue background, shown as Android circle, squircle, monochrome, and iOS AppIcon tiles" width="100%">
 
 ```bash
-npx iconkit-cli generate --symbol car --set lucide --bg "#1E88E5" --monochrome --preview --out icons
+npx @run-spot/iconkit-cli generate --symbol car --set lucide --bg "#1E88E5" --monochrome --preview --out icons
 ```
 
 ### Gradient Monogram
@@ -34,7 +34,7 @@ npx iconkit-cli generate --symbol car --set lucide --bg "#1E88E5" --monochrome -
 <img src="docs/assets/preview-gradient.png" alt="IK monogram in Poppins Bold on a blue-to-indigo linear gradient, shown as Android circle, squircle, monochrome, and iOS AppIcon tiles" width="100%">
 
 ```bash
-npx iconkit-cli generate --text IK --gradient "#0EA5E9,#6366F1,120" --preview --out icons
+npx @run-spot/iconkit-cli generate --text IK --gradient "#0EA5E9,#6366F1,120" --preview --out icons
 ```
 
 ### Emoji
@@ -42,7 +42,7 @@ npx iconkit-cli generate --text IK --gradient "#0EA5E9,#6366F1,120" --preview --
 <img src="docs/assets/preview-emoji.png" alt="Twemoji car emoji on a cream background, shown as Android circle, squircle, monochrome, and iOS AppIcon tiles" width="100%">
 
 ```bash
-npx iconkit-cli generate --emoji "🚗" --bg "#FEF3C7" --preview --out icons
+npx @run-spot/iconkit-cli generate --emoji "🚗" --bg "#FEF3C7" --preview --out icons
 ```
 
 ## Why
@@ -58,7 +58,7 @@ Generating production app icons across Android (adaptive foreground/background/m
 Run directly with `npx`:
 
 ```bash
-npx iconkit-cli generate --symbol car --bg "#1E88E5" --out icons
+npx @run-spot/iconkit-cli generate --symbol car --bg "#1E88E5" --out icons
 ```
 
 Or straight from GitHub (works before the first npm publish; `prepare` builds `dist/` on install):
@@ -70,7 +70,7 @@ npx --yes github:run-spot/iconkit-cli generate --symbol car --bg "#1E88E5" --out
 Or install globally:
 
 ```bash
-npm install -g iconkit-cli
+npm install -g @run-spot/iconkit-cli
 iconkit generate --symbol car --bg "#1E88E5" --out icons
 ```
 
@@ -184,10 +184,10 @@ Every icon is laid out on a **108-unit** design canvas matching Android's `108dp
 
 ```bash
 # Discover available icons as JSON
-npx iconkit-cli search home --limit 10 --json
+npx @run-spot/iconkit-cli search home --limit 10 --json
 
 # Generate icons and receive a structured manifest on stdout
-npx iconkit-cli generate --symbol home --bg "#2563EB" --monochrome --preview --out icons --json
+npx @run-spot/iconkit-cli generate --symbol home --bg "#2563EB" --monochrome --preview --out icons --json
 ```
 
 - **Structured stdout**: `--json` prints a single JSON manifest containing `outDir`, `spec`, optional `resolvedSymbol`, optional `preview`, and `files` (each entry `{ path, width, height }` with relative paths sorted deterministically). No other output is written to stdout.
@@ -200,7 +200,7 @@ npx iconkit-cli generate --symbol home --bg "#2563EB" --monochrome --preview --o
 `iconkit-cli` also exports its programmatic API (ESM):
 
 ```ts
-import { findSymbol, generate } from "iconkit-cli";
+import { findSymbol, generate } from "@run-spot/iconkit-cli";
 
 const symbol = findSymbol("car", "lucide");
 const manifest = await generate({
