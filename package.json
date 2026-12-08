@@ -1,5 +1,5 @@
 {
-  "name": "iconkit-cli",
+  "name": "@run-spot/iconkit-cli",
   "version": "0.1.0",
   "description": "Zero-AI, agent-friendly CLI for generating Android Adaptive Icons, iOS AppIcons, and Desktop/Web icons (IconKitchen for the CLI).",
   "type": "module",
@@ -41,5 +41,28 @@
     "typescript": "^5.9",
     "vitest": "^3.2"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "author": "Dong-Yeon Lee",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/run-spot/iconkit-cli.git"
+  },
+  "homepage": "https://github.com/run-spot/iconkit-cli#readme",
+  "bugs": {
+    "url": "https://github.com/run-spot/iconkit-cli/issues"
+  },
+  "keywords": [
+    "icons",
+    "android",
+    "ios",
+    "adaptive-icon",
+    "app-icon",
+    "favicon",
+    "cli",
+    "agent",
+    "iconkit"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
 }
