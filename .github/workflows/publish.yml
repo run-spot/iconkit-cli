@@ -1,0 +1,47 @@
+name: Publish to npm
+
+# First release path (see pickle-wiki wiki/checklists/assetkit-iconkit-publish.md §11):
+#   1. First publish must be authenticated by a person (the trusted publisher can only be
+#      configured on an existing package page):
+#        npm login && npm publish --access public      # from a clean checkout of main
+#   2. npmjs.com -> Packages -> @run-spot/iconkit-cli -> Settings -> Trusted publishing
+#        GitHub Actions · Organization: run-spot · Repository: iconkit-cli
+#        Workflow filename: publish.yml · Environment: (leave empty)
+#        Allowed actions: npm publish
+#   3. Later releases: bump package.json, push a matching tag  git tag v0.1.1 && git push origin v0.1.1
+# The trusted-publisher configuration must complete a successful publish within 2 days
+# of being created, or it expires.
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    name: Publish to npm
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          registry-url: "https://registry.npmjs.org"
+      - name: Use an npm CLI that knows trusted publishing (>= 11.5.1)
+        run: |
+          npm install --global "npm@^11.5.1"
+          npm --version
+      - run: npm ci
+      - run: npm test
+      - name: The tag must match package.json
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          node -e "const v = require('./package.json').version; if ('v' + v !== process.env.GITHUB_REF_NAME) { console.error('tag ' + process.env.GITHUB_REF_NAME + ' does not match package.json ' + v); process.exit(1) }"
+      - name: Publish
+        run: npm publish --access public
